@@ -1,8 +1,6 @@
-* # socket
-### opens a network socket and returns a channel identifier that may be used in future invocations of commands.
-_domain → Address family (AF_INET for IPv4)_
-_type → Communication type (SOCK_STREAM for TCP)_
-_protocol → Usually 0 (let system choose)_
+* ## socket
+_opens a network socket and returns a channel identifier that may be used in future invocations of commands._
+
 
 _It returns:_
 _>= 0 → file descriptor (success)_
