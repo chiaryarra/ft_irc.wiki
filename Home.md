@@ -8,11 +8,13 @@ _It returns:_
 _>= 0 → file descriptor (success)_
 _-1 → error_
 
-`int sockfd = socket(AF_INET, SOCK_STREAM, 0);`
-`if (sockfd < 0)`
-`{`
-	`std::cerr << "Error creating socket\n";`
-	`return 1;`
-`}`
+```
+int sockfd = socket(AF_INET, SOCK_STREAM, 0);
+if (sockfd < 0)
+{
+	std::cerr << "Error creating socket\n";
+	return 1;
+}
+``
 
 
