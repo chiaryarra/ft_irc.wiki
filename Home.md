@@ -3,7 +3,7 @@ _opens a network socket and returns a channel identifier that may be used in fut
 
 **It returns:**
 
-_>= 0 → file descriptor (success)_
+_>= 0 → file descriptor (success)_  
 _-1 → error_
 
 ```
