@@ -23,3 +23,23 @@ if (server == NULL)
 	close(sockfd);
 	return 1;
 }
+```
+* ## sockaddr_in
+_Describes an IPv4 Internet domain socket address. It's used by connect function._  
+
+```
+## Implementation of struct sockaddr_in
+struct sockaddr_in {
+	sa_family_t     sin_family;     /* AF_INET */
+	in_port_t       sin_port;       /* Port number */
+	struct in_addr  sin_addr;       /* IPv4 address */
+};
+
+struct in_addr {
+	in_addr_t s_addr;
+};
+
+typedef uint32_t in_addr_t;
+typedef uint16_t in_port_t;
+```
+
