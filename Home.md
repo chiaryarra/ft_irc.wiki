@@ -42,4 +42,15 @@ struct in_addr {
 typedef uint32_t in_addr_t;
 typedef uint16_t in_port_t;
 ```
+```
+struct sockaddr_in serv_addr;
+std::memset(&serv_addr, 0, sizeof(serv_addr));
+
+serv_addr.sin_family = AF_INET;
+std::memcpy(&serv_addr.sin_addr.s_addr,
+                server->h_addr,
+                server->h_length);
+serv_addr.sin_port = htons(80);
+```
+
 
