@@ -56,7 +56,7 @@ std::memcpy(&serv_addr.sin_addr.s_addr,
 serv_addr.sin_port = htons(80);
 ```
 * ## connect  
-_shall attempt to make a connection on a connection-mode socket or to set or reset the peer address of a connectionless-mode socket. The function takes the following arguments:_
+_shall attempt to make a connection on a connection-mode socket or to set or reset the peer address of a connectionless-mode socket. The function takes the following arguments:_  
 **socket ->** Specifies the file descriptor associated with the socket.  
 **address ->** Points to a sockaddr structure containing the peer address. The length and format of the address depend on the address family of the socket.  
 **address_len ->** Specifies the length of the sockaddr structure pointed to by the address argument.  
