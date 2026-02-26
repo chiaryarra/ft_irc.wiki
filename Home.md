@@ -12,7 +12,7 @@ if (sockfd < 0)
 	std::cerr << "Error creating socket\n";
 	return 1;
 }
-
+```
 * ## gethostbyname
 _returns a structure of type hostent for the given host name or null point on error._  
 ```
