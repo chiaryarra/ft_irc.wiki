@@ -6,6 +6,7 @@ _>= 0 → file descriptor (success)_
 _-1 → error_
 
 ```
+## Usage example
 int sockfd = socket(AF_INET, SOCK_STREAM, 0);
 if (sockfd < 0)
 {
@@ -16,6 +17,7 @@ if (sockfd < 0)
 * ## gethostbyname
 _returns a structure of type hostent for the given host name or null point on error._  
 ```
+## Usage example
 struct hostent* server = gethostbyname("example.com");
 if (server == NULL)
 {
@@ -43,6 +45,7 @@ typedef uint32_t in_addr_t;
 typedef uint16_t in_port_t;
 ```
 ```
+## Usage example
 struct sockaddr_in serv_addr;
 std::memset(&serv_addr, 0, sizeof(serv_addr));
 
