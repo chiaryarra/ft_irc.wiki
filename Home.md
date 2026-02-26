@@ -1,4 +1,6 @@
 * ## socket
+***
+
 _opens a network socket and returns a channel identifier that may be used in future invocations of commands._  
 **It returns:**  
 _>= 0 → file descriptor (success)_  
@@ -11,5 +13,3 @@ if (sockfd < 0)
 	std::cerr << "Error creating socket\n";
 	return 1;
 }
-
-
