@@ -56,6 +56,37 @@ struct sockaddr_in localAddr;
               << ntohs(localAddr.sin_port)
               << std::endl;
 ```
+* ## getprotobyname
+_returns a protoent structure for the entry from the database that matches the protocol name name.  A connection is opened to the database if necessary._
+
+```
+## protoent struct
+struct protoent {
+       char  *p_name;       /* official protocol name */
+       char **p_aliases;    /* alias list */
+       int    p_proto;      /* protocol number */
+}
+```
+```
+## Usage example
+const char* protocol_name = "tcp";
+
+struct protoent* proto = getprotobyname(protocol_name);
+
+if (proto == NULL) {
+    std::cerr << "Protocol not found." << std::endl;
+    return 1;
+}
+
+std::cout << "Official name: " << proto->p_name << std::endl;
+std::cout << "Protocol number: " << proto->p_proto << std::endl;
+
+std::cout << "Aliases:" << std::endl;
+for (int i = 0; proto->p_aliases[i] != NULL; ++i) {
+    std::cout << "  " << proto->p_aliases[i] << std::endl;
+}
+```
+
 * ## gethostbyname
 _returns a structure of type hostent for the given host name or null point on error._  
 ```
