@@ -57,7 +57,7 @@ struct sockaddr_in localAddr;
               << std::endl;
 ```
 * ## getprotobyname
-_returns a protoent structure for the entry from the database that matches the protocol name name.  A connection is opened to the database if necessary._
+_returns a protoent structure for the entry from the database that matches the protocol name name.  A connection is opened to the database if necessary. A null pointer if an error occurs or the end of the file is reached._
 
 ```
 ## protoent struct
