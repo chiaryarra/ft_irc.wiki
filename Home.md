@@ -1,4 +1,4 @@
-* socket  
+* ##socket  
 _opens a network socket and returns a channel identifier that may be used in future invocations of commands._  
 
 **It returns:**  
@@ -35,7 +35,7 @@ if (setsockopt(sockfd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
     perror("setsockopt");
 }
 ```
-* getsockname
+* ## getsockname  
 _The  getsockname()  function shall retrieve the locally-bound name of the specified socket, store this address in the sockaddr structure pointed to by the address argument, and store the length of this address in the object pointed to by the address_len argument._  
 
 **It returns:**  
