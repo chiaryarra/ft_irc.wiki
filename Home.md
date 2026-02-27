@@ -18,7 +18,7 @@ _socket must be closed after using._
 ```
 close(sockfd);
 ```
-* ## setsockopt
+*setsockopt
 _shall set the option specified by the option_name argument, at the protocol level specified by the level argument, to the value pointed to by the option_value argument for the socket associated with the file descriptor specified by the socket argument._  
 
 _The **level** argument specifies the protocol level at which the option resides. To set options at the socket level, specify the level argument as SOL_SOCKET. To set options at other levels, supply the  appropriate level identifier for the protocol controlling the option. For example, to indicate that an option is interpreted by the TCP (Transport Control Protocol), set level to IP‐PROTO_TCP._  
@@ -35,7 +35,7 @@ if (setsockopt(sockfd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
     perror("setsockopt");
 }
 ```
-* ## getsockname
+*getsockname
 _The  getsockname()  function shall retrieve the locally-bound name of the specified socket, store this address in the sockaddr structure pointed to by the address argument, and store the length of this address in the object pointed to by the address_len argument._  
 
 **It returns:**  
@@ -56,7 +56,7 @@ struct sockaddr_in localAddr;
               << ntohs(localAddr.sin_port)
               << std::endl;
 ```
-* ## getprotobyname
+*getprotobyname
 _returns a protoent structure for the entry from the database that matches the protocol name name.  A connection is opened to the database if necessary. A null pointer if an error occurs or the end of the file is reached._
 
 ```
@@ -87,7 +87,7 @@ for (int i = 0; proto->p_aliases[i] != NULL; ++i) {
 }
 ```
 
-* ## gethostbyname
+*gethostbyname
 _returns a structure of type hostent for the given host name or null point on error._  
 ```
 ## Usage example
@@ -99,7 +99,7 @@ if (server == NULL)
 	return 1;
 }
 ```
-* ## sockaddr_in
+*sockaddr_in
 _Describes an IPv4 Internet domain socket address. It's used by connect function._  
 
 ```
@@ -128,7 +128,7 @@ std::memcpy(&serv_addr.sin_addr.s_addr,
                 server->h_length);
 serv_addr.sin_port = htons(80);
 ```
-* ## connect  
+*connect  
 _shall attempt to make a connection on a connection-mode socket or to set or reset the peer address of a connectionless-mode socket. The function takes the following arguments:_  
 * **socket ->** Specifies the file descriptor associated with the socket.  
 * **address ->** Points to a sockaddr structure containing the peer address. The length and format of the address depend on the address family of the socket.  
@@ -143,5 +143,3 @@ if (connect(sockfd, (struct sockaddr*)&serv_addr, sizeof(serv_addr)) < 0)
 	return 1;
 }
 ```
-
-
