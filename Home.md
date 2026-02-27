@@ -14,6 +14,10 @@ if (sockfd < 0)
 	return 1;
 }
 ```
+_socket must be close after using.
+```
+close(sockfd);
+```
 * ## gethostbyname
 _returns a structure of type hostent for the given host name or null point on error._  
 ```
