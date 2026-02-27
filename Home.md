@@ -14,7 +14,7 @@ if (sockfd < 0)
 	return 1;
 }
 ```
-_socket must be close after using.
+_socket must be close after using._
 ```
 close(sockfd);
 ```
