@@ -1,4 +1,4 @@
-*socket  
+* socket  
 _opens a network socket and returns a channel identifier that may be used in future invocations of commands._  
 
 **It returns:**  
