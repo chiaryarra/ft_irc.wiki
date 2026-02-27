@@ -35,6 +35,27 @@ if (setsockopt(sockfd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
     perror("setsockopt");
 }
 ```
+* ## getsockname
+_The  getsockname()  function shall retrieve the locally-bound name of the specified socket, store this address in the sockaddr structure pointed to by the address argument, and store the length of this address in the object pointed to by the address_len argument._  
+
+**It returns:**  
+* _>= 0 → file descriptor (success)_  
+* _-1 → error_
+```
+struct sockaddr_in localAddr;
+    socklen_t addrLen = sizeof(localAddr);
+
+    if (getsockname(sockfd, (struct sockaddr*)&localAddr, &addrLen) < 0)
+    {
+        perror("getsockname");
+        close(sockfd);
+        return 1;
+    }
+
+    std::cout << "Assigned port: "
+              << ntohs(localAddr.sin_port)
+              << std::endl;
+```
 * ## gethostbyname
 _returns a structure of type hostent for the given host name or null point on error._  
 ```
