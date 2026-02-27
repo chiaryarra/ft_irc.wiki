@@ -18,7 +18,7 @@ _socket must be closed after using._
 ```
 close(sockfd);
 ```
-* setsockopt
+* setsockopt  
 _shall set the option specified by the option_name argument, at the protocol level specified by the level argument, to the value pointed to by the option_value argument for the socket associated with the file descriptor specified by the socket argument._  
 
 _The **level** argument specifies the protocol level at which the option resides. To set options at the socket level, specify the level argument as SOL_SOCKET. To set options at other levels, supply the  appropriate level identifier for the protocol controlling the option. For example, to indicate that an option is interpreted by the TCP (Transport Control Protocol), set level to IP‐PROTO_TCP._  
