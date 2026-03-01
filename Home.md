@@ -208,7 +208,7 @@ if (listen(server_fd, 5) < 0)
 std::cout << "Server listening on port 8080..." << std::endl;
 ```
 
-# ## accept
+* ## accept
 _shall extract the first connection on the queue of pending connections, create a new socket with the same socket type protocol and address family as the specified socket, and allocate a new file descriptor for that socket._
 
 ```
