@@ -98,7 +98,7 @@ if (server == nullptr)
 }
 ```
 * ## getaddrinfo & freeaddrinfo
-_returns one or more addrinfo structures, each of which contains an Internet address that can be specified in a call to ***bind*** or ## connect._  
+_returns one or more addrinfo structures, each of which contains an Internet address that can be specified in a call to ***bind*** or <u> connect</u>._  
 ```
 ## struct implementation
 struct addrinfo {
