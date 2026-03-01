@@ -97,6 +97,73 @@ if (server == nullptr)
 	return 1;
 }
 ```
+* ## getaddrinfo & freeaddrinfo
+_returns one or more addrinfo structures, each of which contains an Internet address that can be specified in a call to *bind* or *connect*._  
+```
+## struct implementation
+struct addrinfo {
+       int              ai_flags;
+       int              ai_family;
+       int              ai_socktype;
+       int              ai_protocol;
+       socklen_t        ai_addrlen;
+       struct sockaddr *ai_addr;
+       char            *ai_canonname;
+       struct addrinfo *ai_next;
+};
+```
+```
+## Usage example
+const char* hostname = "example.com";
+const char* port = "80"; // HTTP
+
+struct addrinfo hints;
+struct addrinfo* res;
+struct addrinfo* p;
+
+// Clear hints structure
+std::memset(&hints, 0, sizeof(hints));
+hints.ai_family = AF_UNSPEC;      // IPv4 or IPv6
+hints.ai_socktype = SOCK_STREAM;  // TCP
+hints.ai_flags = 0;
+hints.ai_protocol = 0;
+
+int status = getaddrinfo(hostname, port, &hints, &res);
+if (status != 0)
+{
+    std::cerr << "getaddrinfo error: " 
+              << gai_strerror(status) << std::endl;
+    return 1;
+}
+
+int sockfd;
+
+// Loop through results and try to connect
+for (p = res; p != NULL; p = p->ai_next)
+{
+    sockfd = socket(p->ai_family, p->ai_socktype, p->ai_protocol);
+    if (sockfd == -1)
+        continue;
+    if (connect(sockfd, p->ai_addr, p->ai_addrlen) == 0)
+    {
+        std::cout << "Connected successfully!" << std::endl;
+        break;
+    }
+
+    close(sockfd);
+}
+
+if (p == NULL)
+{
+    std::cerr << "Failed to connect" << std::endl;
+    freeaddrinfo(res);
+    return 1;
+}
+
+// Always free after use
+freeaddrinfo(res);
+```
+
 * ## sockaddr_in  
 _Describes an IPv4 Internet domain socket address. It's used by connect function._  
 
