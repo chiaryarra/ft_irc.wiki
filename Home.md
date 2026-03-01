@@ -71,7 +71,7 @@ const char* protocol_name = "tcp";
 
 struct protoent* proto = getprotobyname(protocol_name);
 
-if (proto == NULL) {
+if (proto == nullptr) {
     std::cerr << "Protocol not found." << std::endl;
     return 1;
 }
@@ -80,7 +80,7 @@ std::cout << "Official name: " << proto->p_name << std::endl;
 std::cout << "Protocol number: " << proto->p_proto << std::endl;
 
 std::cout << "Aliases:" << std::endl;
-for (int i = 0; proto->p_aliases[i] != NULL; ++i) {
+for (int i = 0; proto->p_aliases[i] != nullptr; ++i) {
     std::cout << "  " << proto->p_aliases[i] << std::endl;
 }
 ```
@@ -90,7 +90,7 @@ _returns a structure of type hostent for the given host name or null point on er
 ```
 ## Usage example
 struct hostent* server = gethostbyname("example.com");
-if (server == NULL)
+if (server == nullptr)
 {
 	std::cerr << "No such host\n";
 	close(sockfd);
