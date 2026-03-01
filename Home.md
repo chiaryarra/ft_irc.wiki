@@ -164,6 +164,32 @@ if (p == NULL)
 freeaddrinfo(res);
 ```
 
+* ## bind
+_shall assign a local socket address <u>address</u> to a socket identified by descriptor socket that has no local socket address assigned. Sockets created with the <u>socket()</u> function are initially unnamed; they are identified only by their address family._  
+```
+## Usage example
+if (bind(server_fd,
+         (struct sockaddr*)&server_addr,
+         sizeof(server_addr)) < 0)
+{
+    std::cerr << "Bind failed\n";
+    close(server_fd);
+    return 1;
+}
+
+std::cout << "Bind successful on port 8080\n";
+
+// Listen for connections
+if (listen(server_fd, 5) < 0)
+{
+    std::cerr << "Listen failed\n";
+    close(server_fd);
+    return 1;
+}
+
+std::cout << "Server listening...\n";
+```
+
 * ## sockaddr_in  
 _Describes an IPv4 Internet domain socket address. It's used by connect function._  
 
