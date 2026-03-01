@@ -43,18 +43,16 @@ _The  getsockname()  function shall retrieve the locally-bound name of the speci
 * _-1 → error_
 ```
 struct sockaddr_in localAddr;
-    socklen_t addrLen = sizeof(localAddr);
-
-    if (getsockname(sockfd, (struct sockaddr*)&localAddr, &addrLen) < 0)
-    {
-        perror("getsockname");
-        close(sockfd);
-        return 1;
-    }
-
-    std::cout << "Assigned port: "
-              << ntohs(localAddr.sin_port)
-              << std::endl;
+socklen_t addrLen = sizeof(localAddr);
+if (getsockname(sockfd, (struct sockaddr*)&localAddr, &addrLen) < 0)
+{
+    perror("getsockname");
+    close(sockfd);
+    return 1;
+}
+std::cout << "Assigned port: "
+          << ntohs(localAddr.sin_port)
+          << std::endl;
 ```
 * ## getprotobyname  
 _returns a protoent structure for the entry from the database that matches the protocol name name.  A connection is opened to the database if necessary. A null pointer if an error occurs or the end of the file is reached._
