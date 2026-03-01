@@ -207,6 +207,38 @@ if (listen(server_fd, 5) < 0)
 }
 std::cout << "Server listening on port 8080..." << std::endl;
 ```
+
+# ## accept
+_shall extract the first connection on the queue of pending connections, create a new socket with the same socket type protocol and address family as the specified socket, and allocate a new file descriptor for that socket._
+
+```
+## usage example
+## after start listening then run the command 'nc localhost 8080' on terminal
+int client_fd = accept(server_fd,
+                      (sockaddr*)&client_addr,
+                      &client_len);
+
+if (client_fd < 0)
+{
+    perror("accept");
+    return 1;
+}
+
+// Convert client IP to readable string
+char client_ip[INET_ADDRSTRLEN];
+inet_ntop(AF_INET, &client_addr.sin_addr,
+          client_ip, INET_ADDRSTRLEN);
+
+std::cout << "Client connected from "
+          << client_ip
+          << ":" << ntohs(client_addr.sin_port)
+          << std::endl;
+
+// Send a message to client
+const char* msg = "Hello from server!\n";
+send(client_fd, msg, std::strlen(msg), 0);
+```
+
 * ## sockaddr_in  
 _Describes an IPv4 Internet domain socket address. It's used by connect function._  
 
