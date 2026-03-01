@@ -191,7 +191,7 @@ std::cout << "Server listening...\n";
 ```
 
 * ## listen
-_shall mark a connection-mode socket, specified by the socket argument, as accepting connections. The  backlog argument provides a hint to the implementation which the implementation shall use to limit the number of outstanding connections in the socket's listen queue.  
+_shall mark a connection-mode socket, specified by the socket argument, as accepting connections. The  backlog argument provides a hint to the implementation which the implementation shall use to limit the number of outstanding connections in the socket's listen queue._  
 
 **It returns:**  
 * _>= 0 → file descriptor (success)_  
