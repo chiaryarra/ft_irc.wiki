@@ -190,6 +190,23 @@ if (listen(server_fd, 5) < 0)
 std::cout << "Server listening...\n";
 ```
 
+* ## listen
+_shall mark a connection-mode socket, specified by the socket argument, as accepting connections. The  backlog argument provides a hint to the implementation which the implementation shall use to limit the number of outstanding connections in the socket's listen queue.  
+
+**It returns:**  
+* _>= 0 → file descriptor (success)_  
+* _-1 → error_
+
+```
+## Usage example
+## After binding socket to address
+if (listen(server_fd, 5) < 0)
+{
+    perror("listen failed");
+    return 1;
+}
+std::cout << "Server listening on port 8080..." << std::endl;
+```
 * ## sockaddr_in  
 _Describes an IPv4 Internet domain socket address. It's used by connect function._  
 
