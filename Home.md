@@ -239,6 +239,31 @@ const char* msg = "Hello from server!\n";
 send(client_fd, msg, std::strlen(msg), 0);
 ```
 
+* ## htons, htonl, ntohs, ntohl
+_converts the data from host byte order to network byte order. Network protocols (like TCP/IP) use big-endian byte order (called network byte order). Most modern machines (x86, x86_64) use little-endian. These functions ensure correct byte ordering when sending/receiving data over a network._  
+
+```
+uint16_t host_short = 0x1234;
+uint32_t host_long  = 0x12345678;
+
+// Convert from host byte order to network byte order
+uint16_t net_short = htons(host_short);
+uint32_t net_long  = htonl(host_long);
+
+std::cout << "Original short (host): 0x" << std::hex << host_short << std::endl;
+std::cout << "After htons (network): 0x" << net_short << std::endl;
+
+std::cout << "Original long (host): 0x" << host_long << std::endl;
+std::cout << "After htonl (network): 0x" << net_long << std::endl;
+
+// Convert back from network to host byte order
+uint16_t converted_short = ntohs(net_short);
+uint32_t converted_long  = ntohl(net_long);
+
+std::cout << "After ntohs (back to host): 0x" << converted_short << std::endl;
+std::cout << "After ntohl (back to host): 0x" << converted_long << std::endl;
+```
+
 * ## sockaddr_in  
 _Describes an IPv4 Internet domain socket address. It's used by connect function._  
 
