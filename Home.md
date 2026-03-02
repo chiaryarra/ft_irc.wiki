@@ -271,6 +271,33 @@ addr.sin_port = htons(8080);              // convert port to network order
 addr.sin_addr.s_addr = htonl(INADDR_ANY); // convert IP to network order
 ```
 
+* ## inet_addr
+_converts the Internet host address ## cp ## from the IPv4 numbers-and-dots notation into binary form (in network byte order) and stores it in the structure that ## inp ## points to._
+```
+## Usage example
+
+#include <iostream>
+#include <arpa/inet.h>
+#include <netinet/in.h>
+
+int main(int argc, char **argv)
+{
+	in_addr_t addr;
+
+	if (argc == 2)
+	{
+		addr = inet_addr(argv[1]);
+		if (addr == INADDR_NONE)
+		{
+			std::cerr << "Invalid IP address!" << std::endl;
+			return 1;
+		}
+		std::cout << "IP address: " << argv[1] << std::endl;
+		std::cout << "Binary (network byte order): " << addr << std::endl;
+	}
+	return 0;
+}
+```
 
 * ## sockaddr_in  
 _Describes an IPv4 Internet domain socket address. It's used by connect function._  
