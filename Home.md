@@ -263,6 +263,14 @@ uint32_t converted_long  = ntohl(net_long);
 std::cout << "After ntohs (back to host): 0x" << converted_short << std::endl;
 std::cout << "After ntohl (back to host): 0x" << converted_long << std::endl;
 ```
+```
+## Real world example
+sockaddr_in addr{};
+addr.sin_family = AF_INET;
+addr.sin_port = htons(8080);              // convert port to network order
+addr.sin_addr.s_addr = htonl(INADDR_ANY); // convert IP to network order
+```
+
 
 * ## sockaddr_in  
 _Describes an IPv4 Internet domain socket address. It's used by connect function._  
