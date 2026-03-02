@@ -272,7 +272,7 @@ addr.sin_addr.s_addr = htonl(INADDR_ANY); // convert IP to network order
 ```
 
 * ## inet_addr
-_converts the Internet host address ## cp ## from the IPv4 numbers-and-dots notation into binary form (in network byte order) and stores it in the structure that ## inp ## points to._
+_converts the Internet host address #cp# from the IPv4 numbers-and-dots notation into binary form (in network byte order) and stores it in the structure that ## inp ## points to._
 ```
 ## Usage example
 
