@@ -361,6 +361,32 @@ send(client_fd, msg, std::strlen(msg), 0);
 ## 5. close socket
 ```
 
+* ## recv
+_shall receive a message from a connection-mode or connectionless-mode socket. It is normally used with connected sockets because it does not permit the application to retrieve the source address of received data._
+```
+## 1. create socket
+## 2. setup server address
+## 3. connect to server
+## 4. receive message
+char buffer[1024];
+ssize_t bytes_received = recv(sockfd, buffer, sizeof(buffer) - 1, 0);
+
+if (bytes_received < 0)
+{
+    perror("recv");
+} 
+else if (bytes_received == 0)
+{
+    std::cout << "Server closed connection\n";
+} 
+else
+{
+    buffer[bytes_received] = '\0';  // null-terminate
+    std::cout << "Received: " << buffer << std::endl;
+}
+## 5. close socket
+```
+
 
 * ## sockaddr_in  
 _Describes an IPv4 Internet domain socket address. It's used by connect function._  
