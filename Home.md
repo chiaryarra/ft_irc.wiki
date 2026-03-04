@@ -233,10 +233,6 @@ std::cout << "Client connected from "
           << client_ip
           << ":" << ntohs(client_addr.sin_port)
           << std::endl;
-
-// Send a message to client
-const char* msg = "Hello from server!\n";
-send(client_fd, msg, std::strlen(msg), 0);
 ```
 
 * ## htons, htonl, ntohs, ntohl
@@ -351,6 +347,18 @@ int main()
     std::cout << "Converted back to string: " << buffer << std::endl;
     return 0;
 }
+```
+
+* ## send
+_shall initiate transmission of a message from the specified socket to its peer. It shall send a message only when the socket is connected. If the socket is a connectionless-mode socket, the message shall be sent to the pre-specified peer address._
+```
+## 1. create socket
+## 2. setup server address
+## 3. connect to server
+## 4. send message
+const char* msg = "Hello from server!\n";
+send(client_fd, msg, std::strlen(msg), 0);
+## 5. close socket
 ```
 
 
