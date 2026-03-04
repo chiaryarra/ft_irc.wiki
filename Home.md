@@ -504,6 +504,63 @@ int main(void)
 }
 ```
 
+* ## sigaddset & sigdelset
+_add and delete respectively signal signum from set._
+```
+#include <stdio.h>
+#include <signal.h>
+#include <unistd.h>
+
+void handler(int signo)
+{
+    printf("Handler started for signal %d\n", signo);
+    sleep(5);  // simulate long work
+    printf("Handler finished\n");
+}
+
+int main(void)
+{
+    struct sigaction sa;
+
+    sa.sa_handler = handler;
+    sa.sa_flags = 0;
+
+    /*
+     * Start by blocking ALL signals during handler
+     */
+    sigfillset(&sa.sa_mask);
+
+    /*
+     * Now allow some specific signals while handler runs
+     */
+    sigdelset(&sa.sa_mask, SIGUSR1);  // Allow SIGUSR1
+    sigdelset(&sa.sa_mask, SIGINT);   // Remove SIGINT (optional clarity)
+
+    /*
+     * And explicitly ensure SIGTERM is blocked
+     */
+    sigaddset(&sa.sa_mask, SIGTERM);  // (already blocked, but shown for clarity)
+
+    if (sigaction(SIGINT, &sa, NULL) == -1)
+    {
+        perror("sigaction");
+        return 1;
+    }
+
+    printf("PID: %d\n", getpid());
+    printf("Send signals while handler runs:\n");
+    printf("  Ctrl+C → SIGINT\n");
+    printf("  kill -15 <pid> → SIGTERM\n");
+    printf("  kill -10 <pid> → SIGUSR1\n");
+
+    while (1)
+        pause();
+
+    return 0;
+}
+```
+
+
 
 * ## sockaddr_in  
 _Describes an IPv4 Internet domain socket address. It's used by connect function._  
