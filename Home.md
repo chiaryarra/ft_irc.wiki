@@ -423,6 +423,49 @@ int main(void)
 ```
 
 
+* ## sigaction & sigemptyset
+_sigaction allows the calling process to examine and/or specify the action to be associated with a specific signal._  
+_sigemptyset initializes the signal set given by set to empty, with all signals excluded from the set._
+
+```
+#include <stdio.h>
+#include <signal.h>
+#include <unistd.h>
+#include <string.h>
+
+void handle_sigint(int sig)
+{
+    const char *msg = "\nSIGINT received. Exiting safely...\n";
+    write(STDOUT_FILENO, msg, strlen(msg)); // async-signal-safe
+    _exit(0);
+}
+
+int main(void)
+{
+    struct sigaction sa;
+
+    sa.sa_handler = handle_sigint;  // function to call
+    sigemptyset(&sa.sa_mask);       // no additional signals blocked
+    sa.sa_flags = 0;                // no special flags
+
+    if (sigaction(SIGINT, &sa, NULL) == -1)
+    {
+        perror("sigaction");
+        return 1;
+    }
+
+    printf("Running... Press Ctrl+C\n");
+
+    while (1)
+    {
+        printf("Working...\n");
+        sleep(1);
+    }
+
+    return 0;
+}
+```
+
 * ## sockaddr_in  
 _Describes an IPv4 Internet domain socket address. It's used by connect function._  
 
