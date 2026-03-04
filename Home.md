@@ -591,9 +591,10 @@ _it is used to move (reposition) the read/write offset of an open file descripto
 * fd → file descriptor
 * offset → number of bytes to move
 * whence → reference point:
-** SEEK_SET → beginning of file
-** SEEK_CUR → current position
-** SEEK_END → end of file
+
+* SEEK_SET → beginning of file
+* SEEK_CUR → current position
+* SEEK_END → end of file
 ```
 #include <unistd.h>
 #include <fcntl.h>
