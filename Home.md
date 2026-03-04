@@ -561,6 +561,77 @@ int main(void)
 ```
 
 
+* ## sigismember
+_tests whether signum is a member of set(sigset_t)._
+**It returns:**  
+* _>= 0 → file descriptor (success)_  
+* _-1 → error_
+
+```
+sigset_t set;
+
+sigemptyset(&set);
+sigaddset(&set, SIGINT);
+
+if (sigismember(&set, SIGINT))
+    printf("SIGINT is in the set\n");
+else
+    printf("SIGINT is NOT in the set\n");
+
+if (sigismember(&set, SIGTERM))
+    printf("SIGTERM is in the set\n");
+else
+    printf("SIGTERM is NOT in the set\n");
+```
+
+
+* ## lseek
+_it is used to move (reposition) the read/write offset of an open file descriptor._  
+
+* fd → file descriptor
+* offset → number of bytes to move
+* whence → reference point:
+** SEEK_SET → beginning of file
+** SEEK_CUR → current position
+** SEEK_END → end of file
+```
+#include <unistd.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void)
+{
+    int fd = open("example.txt", O_RDONLY);
+    if (fd == -1)
+    {
+        perror("open");
+        return 1;
+    }
+
+    char buffer[6];
+    buffer[5] = '\0';
+
+    // Read first 5 bytes
+    read(fd, buffer, 5);
+    printf("First read: %s\n", buffer);
+
+    // Move file offset back to beginning
+    if (lseek(fd, 0, SEEK_SET) == -1)
+    {
+        perror("lseek");
+        close(fd);
+        return 1;
+    }
+
+    // Read again
+    read(fd, buffer, 5);
+    printf("Second read: %s\n", buffer);
+
+    close(fd);
+    return 0;
+}
+```
 
 * ## sockaddr_in  
 _Describes an IPv4 Internet domain socket address. It's used by connect function._  
