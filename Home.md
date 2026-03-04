@@ -190,6 +190,24 @@ if (listen(server_fd, 5) < 0)
 std::cout << "Server listening...\n";
 ```
 
+
+* ## connect  
+_shall attempt to make a connection on a connection-mode socket or to set or reset the peer address of a connectionless-mode socket. The function takes the following arguments:_  
+* **socket ->** Specifies the file descriptor associated with the socket.  
+* **address ->** Points to a sockaddr structure containing the peer address. The length and format of the address depend on the address family of the socket.  
+* **address_len ->** Specifies the length of the sockaddr structure pointed to by the address argument.  
+```
+#Usage example
+
+if (connect(sockfd, (struct sockaddr*)&serv_addr, sizeof(serv_addr)) < 0)
+{
+	std::cerr << "Connection failed\n";
+	close(sockfd);
+	return 1;
+}
+```
+
+
 * ## listen
 _shall mark a connection-mode socket, specified by the socket argument, as accepting connections. The  backlog argument provides a hint to the implementation which the implementation shall use to limit the number of outstanding connections in the socket's listen queue._  
 
@@ -634,6 +652,143 @@ int main(void)
 }
 ```
 
+
+* ## fstat
+_allows you to retrieve information about a file using a file descriptor_
+
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <sys/stat.h>
+
+int main(void)
+{
+    int fd = open("example.txt", O_RDONLY);
+    if (fd == -1)
+    {
+        perror("open");
+        return 1;
+    }
+
+    struct stat sb;
+
+    if (fstat(fd, &sb) == -1)
+    {
+        perror("fstat");
+        close(fd);
+        return 1;
+    }
+
+    printf("File size: %ld bytes\n", (long)sb.st_size);
+
+    if (S_ISREG(sb.st_mode))
+        printf("It is a regular file\n");
+    else if (S_ISDIR(sb.st_mode))
+        printf("It is a directory\n");
+    else
+        printf("It is another type of file\n");
+
+    close(fd);
+    return 0;
+}
+```
+
+* ## fcntl
+_shall perform the operations described below on open files._  
+* F_DUPFD
+* F_DUPFD_CLOEXEC
+* F_GETFD
+* F_SETFD
+* F_SETFD
+* F_GETFL
+* F_SETFL
+* F_GETOWN
+* F_SETOWN
+* F_GETLK
+* F_SETLK
+* F_SETLKW
+
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <fcntl.h>
+#include <unistd.h>
+
+int main(void)
+{
+    int fd = open("example.txt", O_RDONLY);
+    if (fd == -1)
+    {
+        perror("open");
+        return 1;
+    }
+
+    // Get current flags
+    int flags = fcntl(fd, F_GETFL);
+    if (flags == -1)
+    {
+        perror("fcntl F_GETFL");
+        close(fd);
+        return 1;
+    }
+
+    // Add O_NONBLOCK flag
+    if (fcntl(fd, F_SETFL, flags | O_NONBLOCK) == -1)
+    {
+        perror("fcntl F_SETFL");
+        close(fd);
+        return 1;
+    }
+
+    printf("File descriptor is now non-blocking.\n");
+
+    close(fd);
+    return 0;
+}
+```
+
+
+* ## poll
+_provides applications with a mechanism for multiplexing input/output over a set of file descriptors. For each member of the array pointed to
+by <u>fds</u>, it shall examine the given file descriptor for the event(s) specified in events. The number of pollfd structures in the fds array is specified by <u>nfds</u>. The poll() function shall identify those file descriptors on which an application can read or write data, or on which certain events have occurred._
+
+```
+#include <stdio.h>
+#include <poll.h>
+#include <unistd.h>
+
+int main(void)
+{
+    struct pollfd pfd;
+
+    pfd.fd = STDIN_FILENO;
+    pfd.events = POLLIN;
+
+    printf("Waiting for input (5 seconds)...\n");
+
+    int ret = poll(&pfd, 1, 5000); // 5 seconds
+
+    if (ret == -1)
+    {
+        perror("poll");
+        return 1;
+    }
+    else if (ret == 0)
+    {
+        printf("Timeout!\n");
+    }
+    else
+    {
+        if (pfd.revents & POLLIN)
+            printf("Data is available to read!\n");
+    }
+
+    return 0;
+}
+```
+
 * ## sockaddr_in  
 _Describes an IPv4 Internet domain socket address. It's used by connect function._  
 
@@ -662,19 +817,4 @@ std::memcpy(&serv_addr.sin_addr.s_addr,
                 server->h_addr,
                 server->h_length);
 serv_addr.sin_port = htons(80);
-```
-* ## connect  
-_shall attempt to make a connection on a connection-mode socket or to set or reset the peer address of a connectionless-mode socket. The function takes the following arguments:_  
-* **socket ->** Specifies the file descriptor associated with the socket.  
-* **address ->** Points to a sockaddr structure containing the peer address. The length and format of the address depend on the address family of the socket.  
-* **address_len ->** Specifies the length of the sockaddr structure pointed to by the address argument.  
-```
-#Usage example
-
-if (connect(sockfd, (struct sockaddr*)&serv_addr, sizeof(serv_addr)) < 0)
-{
-	std::cerr << "Connection failed\n";
-	close(sockfd);
-	return 1;
-}
 ```
