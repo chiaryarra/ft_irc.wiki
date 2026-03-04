@@ -505,7 +505,7 @@ int main(void)
 ```
 
 * ## sigaddset & sigdelset
-_add and delete respectively signal signum from set._
+_add and delete respectively signal signum from set (sigset_t)._
 ```
 #include <stdio.h>
 #include <signal.h>
