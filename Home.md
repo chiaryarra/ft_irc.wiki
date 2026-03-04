@@ -326,6 +326,34 @@ int main()
 ```
 
 
+* ## inet_ntop
+_This  function converts the network address structure src in the af address family into a character string. The resulting string is copied to the buffer pointed to by dst, which must be a non-null pointer.  The caller specifies the number of bytes available in this buffer in the argument size. inet_ntop() extends the inet_ntoa function to support multiple address families, inet_ntoa is now considered to be deprecated in favor of inet_ntop._
+```
+#include <iostream>
+#include <arpa/inet.h>
+#include <netinet/in.h>
+
+int main()
+{
+    in_addr     addr;
+    char        buffer[INET_ADDRSTRLEN];
+
+    addr.s_addr = inet_addr("192.168.1.10");
+
+    inet_pton(AF_INET, "192.168.1.50", &addr);
+    std::cout << addr.s_addr << std::endl;
+
+    if (inet_ntop(AF_INET, &addr, buffer, INET_ADDRSTRLEN) == NULL) {
+        std::cerr << "inet_ntop failed\n";
+        return 1;
+    }
+
+    std::cout << "Converted back to string: " << buffer << std::endl;
+    return 0;
+}
+```
+
+
 * ## sockaddr_in  
 _Describes an IPv4 Internet domain socket address. It's used by connect function._  
 
