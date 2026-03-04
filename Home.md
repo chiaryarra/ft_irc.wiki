@@ -299,9 +299,31 @@ int main(int argc, char **argv)
 }
 ```
 
-* ## inet_ntoa
-_converts the Internet host address in, given in network byte order, to a string in IPv4 dotted-decimal notation.  The string is returned in a statically allocated buffer, which subsequent calls will overwrite._
 
+* ## inet_ntoa & inet_addr
+_inet_ntoa converts an Internet host address, given in network byte order, to a string in IPv4 dotted-decimal notation.  The string is returned in a statically allocated buffer, which subsequent calls will overwrite._  
+_inet_addr converts an Internet host address from IPv4 numbers-and-dots notation into binary data in network byte order. If the input is invalid, INADDR_NONE (usually -1) is returned. Use of this function is problematic because -1 is a valid address (255.255.255.255).
+```
+## example
+#include <iostream>
+#include <arpa/inet.h>
+#include <netinet/in.h>
+
+int main()
+{
+    in_addr addr;
+
+    // Convert string to binary first
+    addr.s_addr = inet_addr("192.168.1.10");
+    std::cout << "IP address: " << addr.s_addr << std::endl;
+
+    // Convert back to string
+    char* ip_str = inet_ntoa(addr);
+    std::cout << "IP address: " << ip_str << std::endl;
+
+    return 0;
+}
+```
 
 
 * ## sockaddr_in  
