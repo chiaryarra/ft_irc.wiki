@@ -387,6 +387,41 @@ else
 ## 5. close socket
 ```
 
+* ## signal
+_it chooses one of three ways in which receipt of the signal number sig is to be subsequently handled. If the value of func is SIG_DFL, default handling for that signal shall occur. If the value of func is SIG_IGN, the signal shall be ignored. Otherwise, the application shall ensure that func points to a function to be called when that signal occurs. An invocation of such a function because of a signal, or (recursively) of any further functions called by that invocation (other than functions in the standard library), is called a ‘‘signal handler''._
+```
+#include <stdio.h>
+#include <signal.h>
+#include <unistd.h>
+
+// Signal handler function
+void handle_sigint(int sig)
+{
+    printf("\nCaught signal %d (SIGINT). Exiting gracefully...\n", sig);
+    _exit(0);
+}
+
+int main(void)
+{
+    // Register the handler for SIGINT
+    if (signal(SIGINT, handle_sigint) == SIG_ERR)
+    {
+        perror("signal");
+        return 1;
+    }
+
+    printf("Program is running. Press Ctrl + C to trigger SIGINT.\n");
+
+    while (1)
+    {
+        printf("Working...\n");
+        sleep(1);
+    }
+
+    return 0;
+}
+```
+
 
 * ## sockaddr_in  
 _Describes an IPv4 Internet domain socket address. It's used by connect function._  
