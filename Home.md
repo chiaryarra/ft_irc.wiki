@@ -466,6 +466,45 @@ int main(void)
 }
 ```
 
+* ## sigfillset
+_initializes set to full, including all signals. It initializes sigset_t with all signals, unlike <u>sigemptyset</u>._
+```
+#include <stdio.h>
+#include <signal.h>
+#include <unistd.h>
+
+void handler(int signo)
+{
+    printf("Handling signal %d\n", signo);
+    sleep(3);  // simulate long work
+    printf("Handler finished\n");
+}
+
+int main(void)
+{
+    struct sigaction sa;
+
+    sa.sa_handler = handler;
+
+    // Block ALL signals while handler runs
+    sigfillset(&sa.sa_mask);
+
+    sa.sa_flags = 0;
+
+    if (sigaction(SIGINT, &sa, NULL) == -1)
+    {
+        perror("sigaction");
+        return 1;
+    }
+
+    printf("Press Ctrl+C or send other signals...\n");
+
+    while (1)
+        pause();
+}
+```
+
+
 * ## sockaddr_in  
 _Describes an IPv4 Internet domain socket address. It's used by connect function._  
 
